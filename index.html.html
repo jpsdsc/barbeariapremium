@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Barbearia Premium | Especialistas no Autocuidado</title>
+  <meta name="description" content="Barbearia Premium - Atendimento com horário marcado e Clube de Assinatura ilimitado. Especialistas no autocuidado.">
+  
+  <!-- Fontes Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;800&family=Montserrat:wght@400;500;600;700&family=Oswald:wght@500;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg-dark: #0d0d0d;
+      --bg-card: #161616;
+      --bg-card-hover: #1e1e1e;
+      --amber: #f29f05;
+      --amber-hover: #d98a00;
+      --terracotta: #a63f03;
+      --cream: #f7e3af;
+      --text-main: #f5f5f5;
+      --text-muted: #a8a8a8;
+      --border-subtle: rgba(242, 159, 5, 0.25);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--bg-dark);
+      color: var(--text-main);
+      font-family: 'Montserrat', sans-serif;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* Tipografia */
+    h1, h2, .brand-font {
+      font-family: 'Cinzel', serif;
+      letter-spacing: 1px;
+    }
+
+    .oswald {
+      font-family: 'Oswald', sans-serif;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Botões */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 14px 28px;
+      border-radius: 6px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      text-decoration: none;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      transition: all 0.25s ease;
+      cursor: pointer;
+      border: none;
+    }
+
+    .btn-primary {
+      background-color: var(--amber);
+      color: #0d0d0d;
+      box-shadow: 0 4px 15px rgba(242, 159, 5, 0.25);
+    }
+
+    .btn-primary:hover {
+      background-color: var(--amber-hover);
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(242, 159, 5, 0.4);
+    }
+
+    .btn-outline {
+      background-color: transparent;
+      color: var(--cream);
+      border: 1.5px solid var(--amber);
+    }
+
+    .btn-outline:hover {
+      background-color: rgba(242, 159, 5, 0.12);
+      color: #ffffff;
+      transform: translateY(-2px);
+    }
+
+    /* Hero Section */
+    .hero {
+      position: relative;
+      padding: 60px 20px 70px;
+      text-align: center;
+      background: radial-gradient(circle at top, rgba(166, 63, 3, 0.22) 0%, var(--bg-dark) 70%);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .logo-wrapper {
+      width: 150px;
+      height: 150px;
+      margin: 0 auto 24px;
+      border-radius: 50%;
+      padding: 4px;
+      background: linear-gradient(135deg, var(--amber), var(--terracotta));
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.8);
+    }
+
+    .logo-wrapper img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 50%;
+      display: block;
+      background-color: var(--cream);
+    }
+
+    .badge-estd {
+      display: inline-block;
+      color: var(--amber);
+      font-size: 0.85rem;
+      font-weight: 700;
+      letter-spacing: 3px;
+      margin-bottom: 8px;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.1rem, 5vw, 3.2rem);
+      color: var(--cream);
+      margin-bottom: 10px;
+      line-height: 1.15;
+    }
+
+    .tagline {
+      font-size: clamp(1.1rem, 2.5vw, 1.35rem);
+      color: var(--amber);
+      font-weight: 500;
+      margin-bottom: 14px;
+    }
+
+    .hero-sub {
+      max-width: 560px;
+      margin: 0 auto 32px;
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 14px;
+    }
+
+    /* Seções Gerais */
+    section {
+      padding: 70px 0;
+    }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: 45px;
+    }
+
+    .section-header .subtitle {
+      color: var(--amber);
+      font-size: 0.9rem;
+      display: block;
+      margin-bottom: 6px;
+    }
+
+    .section-header h2 {
+      font-size: clamp(1.7rem, 3.5vw, 2.3rem);
+      color: var(--cream);
+    }
+
+    /* Clube de Assinatura (Planos) */
+    .plans-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 24px;
+      align-items: stretch;
+    }
+
+    .plan-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      padding: 34px 26px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      transition: transform 0.25s ease, border-color 0.25s ease;
+    }
+
+    .plan-card:hover {
+      transform: translateY(-5px);
+      border-color: var(--amber);
+      background-color: var(--bg-card-hover);
+    }
+
+    .plan-card.featured {
+      border: 2px solid var(--amber);
+      background: linear-gradient(180deg, rgba(242, 159, 5, 0.08) 0%, var(--bg-card) 100%);
+    }
+
+    .featured-tag {
+      position: absolute;
+      top: -13px;
+      left: 50%;
+      transform: translateX(-50%);
+      background-color: var(--amber);
+      color: #0d0d0d;
+      font-size: 0.75rem;
+      font-weight: 800;
+      padding: 4px 14px;
+      border-radius: 20px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .plan-title {
+      font-size: 1.35rem;
+      color: var(--cream);
+      margin-bottom: 12px;
+    }
+
+    .plan-price {
+      margin-bottom: 20px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .plan-price .currency {
+      font-size: 1.1rem;
+      color: var(--amber);
+      font-weight: 700;
+      vertical-align: top;
+    }
+
+    .plan-price .amount {
+      font-family: 'Oswald', sans-serif;
+      font-size: 2.8rem;
+      font-weight: 700;
+      color: #ffffff;
+      line-height: 1;
+    }
+
+    .plan-price .period {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    .plan-features {
+      list-style: none;
+      margin-bottom: 28px;
+      text-align: left;
+    }
+
+    .plan-features li {
+      position: relative;
+      padding-left: 24px;
+      margin-bottom: 10px;
+      font-size: 0.92rem;
+      color: #dcdcdc;
+    }
+
+    .plan-features li::before {
+      content: "✓";
+      position: absolute;
+      left: 0;
+      color: var(--amber);
+      font-weight: 700;
+    }
+
+    .plan-card .btn {
+      width: 100%;
+    }
+
+    /* Galeria / Experiência */
+    .gallery-section {
+      background-color: #111111;
+      border-top: 1px solid rgba(255, 255, 255, 0.05);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 20px;
+    }
+
+    .gallery-item {
+      position: relative;
+      border-radius: 10px;
+      overflow: hidden;
+      aspect-ratio: 4 / 5;
+      border: 1px solid var(--border-subtle);
+      background-color: var(--bg-card);
+    }
+
+    .gallery-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.4s ease;
+      display: block;
+    }
+
+    .gallery-item:hover img {
+      transform: scale(1.04);
+    }
+
+    .gallery-caption {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      padding: 24px 18px 16px;
+      background: linear-gradient(to top, rgba(13, 13, 13, 0.95), transparent);
+      color: var(--cream);
+      font-weight: 600;
+      font-size: 0.95rem;
+    }
+
+    /* Horários e Localização */
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 28px;
+    }
+
+    .info-box {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      padding: 32px 28px;
+    }
+
+    .info-box h3 {
+      color: var(--amber);
+      font-size: 1.3rem;
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .hours-list {
+      list-style: none;
+    }
+
+    .hours-list li {
+      display: flex;
+      justify-content: space-between;
+      padding: 12px 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+      font-size: 0.98rem;
+    }
+
+    .hours-list li:last-child {
+      border-bottom: none;
+    }
+
+    .hours-day {
+      font-weight: 700;
+      color: var(--cream);
+    }
+
+    .hours-time {
+      color: var(--amber);
+      font-weight: 600;
+    }
+
+    .location-text {
+      color: var(--text-muted);
+      margin-bottom: 24px;
+      font-size: 0.95rem;
+    }
+
+    .social-links {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    /* Footer */
+    footer {
+      text-align: center;
+      padding: 36px 20px;
+      border-top: 1px solid var(--border-subtle);
+      color: var(--text-muted);
+      font-size: 0.85rem;
+    }
+
+    footer strong {
+      color: var(--cream);
+    }
+
+    @media (max-width: 600px) {
+      .hero {
+        padding: 45px 16px 55px;
+      }
+      section {
+        padding: 50px 0;
+      }
+      .btn {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HERO / APRESENTAÇÃO -->
+  <header class="hero">
+    <div class="container">
+      <div class="logo-wrapper">
+        <!-- Salve o brasão como logo.png na mesma pasta -->
+        <img src="logo.png" alt="Logo Barbearia Premium">
+      </div>
+      <span class="badge-estd oswald">ESTD • 2019</span>
+      <h1>Barbearia Premium</h1>
+      <p class="tagline oswald">Especialistas no autocuidado</p>
+      <p class="hero-sub">
+        Atendimento exclusivo com hora marcada e assinatura mensal para você manter o visual sempre impecável, sem limites.
+      </p>
+      <div class="hero-actions">
+        <a href="https://wa.me/558288914423?text=Ol%C3%A1!%20Gostaria%20de%20agendar%20um%20hor%C3%A1rio%20na%20Barbearia%20Premium." target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+          Agendar Horário no WhatsApp
+        </a>
+        <a href="#planos" class="btn btn-outline">
+          Conhecer Clube de Assinatura
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- CLUBE DE ASSINATURA -->
+  <section id="planos">
+    <div class="container">
+      <div class="section-header">
+        <span class="subtitle oswald">Corte e barba o mês inteiro</span>
+        <h2>Clube de Assinatura</h2>
+      </div>
+
+      <div class="plans-grid">
+        <!-- Plano 1: Corte -->
+        <div class="plan-card">
+          <div>
+            <h3 class="plan-title oswald">Corte Ilimitado</h3>
+            <div class="plan-price">
+              <span class="currency">R$</span>
+              <span class="amount">84,90</span>
+              <span class="period">/mês</span>
+            </div>
+            <ul class="plan-features">
+              <li>Cortes ilimitados durante o mês</li>
+              <li>Atendimento com horário marcado</li>
+              <li>Acabamento e finalização premium</li>
+              <li>Sem fidelidade ou taxa de adesão</li>
+            </ul>
+          </div>
+          <a href="https://wa.me/558288914423?text=Ol%C3%A1!%20Tenho%20interesse%20no%20plano%20*Corte%20Ilimitado*%20(R%24%2084%2C90%2Fm%C3%AAs)." target="_blank" rel="noopener noreferrer" class="btn btn-outline">
+            Assinar Corte
+          </a>
+        </div>
+
+        <!-- Plano 2: Combo (Destaque) -->
+        <div class="plan-card featured">
+          <span class="featured-tag">Mais Escolhido</span>
+          <div>
+            <h3 class="plan-title oswald">Corte + Barba Ilimitado</h3>
+            <div class="plan-price">
+              <span class="currency">R$</span>
+              <span class="amount">161,40</span>
+              <span class="period">/mês</span>
+            </div>
+            <ul class="plan-features">
+              <li>Cortes e barbas ilimitados no mês</li>
+              <li>Barboterapia completa com toalha quente</li>
+              <li>Prioridade no agendamento de horários</li>
+              <li>Experiência completa de autocuidado</li>
+            </ul>
+          </div>
+          <a href="https://wa.me/558288914423?text=Ol%C3%A1!%20Tenho%20interesse%20no%20plano%20*Corte%20%2B%20Barba%20Ilimitado*%20(R%24%20161%2C40%2Fm%C3%AAs)." target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+            Assinar Combo Completo
+          </a>
+        </div>
+
+        <!-- Plano 3: Barba -->
+        <div class="plan-card">
+          <div>
+            <h3 class="plan-title oswald">Barba Ilimitada</h3>
+            <div class="plan-price">
+              <span class="currency">R$</span>
+              <span class="amount">99,90</span>
+              <span class="period">/mês</span>
+            </div>
+            <ul class="plan-features">
+              <li>Barba ilimitada durante todo o mês</li>
+              <li>Ritual tradicional com toalha quente</li>
+              <li>Hidratação e alinhamento preciso</li>
+              <li>Atendimento com horário marcado</li>
+            </ul>
+          </div>
+          <a href="https://wa.me/558288914423?text=Ol%C3%A1!%20Tenho%20interesse%20no%20plano%20*Barba%20Ilimitada*%20(R%24%2099%2C90%2Fm%C3%AAs)." target="_blank" rel="noopener noreferrer" class="btn btn-outline">
+            Assinar Barba
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- GALERIA VISUAL -->
+  <section class="gallery-section">
+    <div class="container">
+      <div class="section-header">
+        <span class="subtitle oswald">Nosso Padrão</span>
+        <h2>A Experiência Premium</h2>
+      </div>
+
+      <div class="gallery-grid">
+        <div class="gallery-item">
+          <!-- Salve a foto da toalha quente como foto-barba.jpg -->
+          <img src="foto-barba.jpg" alt="Barboterapia com toalha quente na Barbearia Premium">
+          <div class="gallery-caption">Ritual de Barboterapia & Toalha Quente</div>
+        </div>
+        <div class="gallery-item">
+          <!-- Salve a foto do corte como foto-corte.jpg -->
+          <img src="foto-corte.jpg" alt="Corte e acabamento na Barbearia Premium">
+          <div class="gallery-caption">Precisão e Acabamento em Cada Detalhe</div>
+        </div>
+        <div class="gallery-item">
+          <!-- Salve a foto da fachada como foto-fachada.jpg -->
+          <img src="foto-fachada.jpg" alt="Equipe e fachada da Barbearia Premium">
+          <div class="gallery-caption">Resenha, Café e Ambiente Exclusivo</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- HORÁRIO E LINKS DE ACESSO -->
+  <section id="contato">
+    <div class="container">
+      <div class="info-grid">
+        <!-- Horário de Funcionamento -->
+        <div class="info-box">
+          <h3 class="oswald">Horário de Funcionamento</h3>
+          <ul class="hours-list">
+            <li>
+              <span class="hours-day">Segunda a Sexta</span>
+              <span class="hours-time">09h às 19:30h</span>
+            </li>
+            <li>
+              <span class="hours-day">Sábado</span>
+              <span class="hours-time">09h às 17h</span>
+            </li>
+            <li>
+              <span class="hours-day">Domingo</span>
+              <span class="hours-time" style="color: var(--text-muted);">Fechado</span>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Localização e Redes -->
+        <div class="info-box">
+          <h3 class="oswald">Onde Estamos & Redes</h3>
+          <p class="location-text">
+            Atendemos com hora marcada para garantir pontualidade e conforto. Clique abaixo para traçar sua rota ou acompanhar nosso dia a dia.
+          </p>
+          <div class="social-links">
+            <a href="https://www.google.com/maps/place/Barbearia+Premium/@-9.6565014,-35.7148511,17z/data=!3m1!4b1!4m6!3m5!1s0x70145b1da1d35bd:0x826f9ae39b215479!8m2!3d-9.6565067!4d-35.7122708!16s%2Fg%2F11j081nhh2" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+              Abrir Localização no Google Maps
+            </a>
+            <a href="https://www.instagram.com/premiumbarbearia_/" target="_blank" rel="noopener noreferrer" class="btn btn-outline">
+              Seguir no Instagram (@premiumbarbearia_)
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- RODAPÉ -->
+  <footer>
+    <div class="container">
+      <p><strong>Barbearia Premium</strong> • Especialistas no autocuidado</p>
+      <p style="margin-top: 6px;">Desde 2019 • Maceió - AL</p>
+    </div>
+  </footer>
+
+</body>
+</html>
